@@ -1,0 +1,31 @@
+--- 2026-12-04 18:24:15 ---
+[yt-dlp pipe] pipe: C:\Users\User\AppData\Local\Programs\Python\Python314\Scripts\yt-dlp.EXE --no-playlist --no-warnings -q --hls-use-mpegts -f best[height<=480]/best -o - https://www.youtube.com/watch?v=QKsyifdQm1g
+    yt-dlp: ERROR: [youtube] QKsyifdQm1g: Requested format is not available. Use --list-formats for a list of available formats
+    ffmpeg: [in#0 @ 00000228b4aaad40] Error opening input: Invalid data found when processing input
+    ffmpeg: Error opening input file pipe:0.
+    ffmpeg: Error opening input files: Invalid data found when processing input
+
+--- 2026-12-04 18:26:20 ---
+[yt-dlp pipe] pipe: C:\Users\User\AppData\Local\Programs\Python\Python314\Scripts\yt-dlp.EXE --no-playlist --no-warnings -q --hls-use-mpegts -f best[height<=480]/best -o - https://www.youtube.com/watch?v=QKsyifdQm1g
+    yt-dlp: ERROR: [youtube] QKsyifdQm1g: Requested format is not available. Use --list-formats for a list of available formats
+    ffmpeg: [in#0 @ 000002401161ad40] Error opening input: Invalid data found when processing input
+    ffmpeg: Error opening input file pipe:0.
+    ffmpeg: Error opening input files: Invalid data found when processing input
+
+--- 2026-12-05 08:26:23 ---
+[yt-dlp pipe] pipe: C:\Users\User\AppData\Local\Programs\Python\Python314\Scripts\yt-dlp.EXE --no-playlist --no-warnings -q --hls-use-mpegts -f best[height<=480]/best -o - https://www.youtube.com/watch?v=OvBnlw7Q27o
+    yt-dlp: ERROR: [youtube] OvBnlw7Q27o: Requested format is not available. Use --list-formats for a list of available formats
+    ffmpeg: [in#0 @ 00000251f9abad40] Error opening input: Invalid data found when processing input
+    ffmpeg: Error opening input file pipe:0.
+    ffmpeg: Error opening input files: Invalid data found when processing input
+
+--- 2026-12-05 08:43:45 ---
+[yt-dlp pipe] pipe: C:\Users\User\AppData\Local\Programs\Python\Python314\Scripts\yt-dlp.EXE --no-playlist -q --hls-use-mpegts -f best[height<=480]/best --extractor-args youtube:player_client=default,web_safari,mweb,tv,ios -o - https://www.youtube.com/watch?v=JTAZKhXEhPw
+    yt-dlp: WARNING: [youtube] [jsc] Remote components challenge solver script (deno) and NPM package (deno) were skipped. These may be required to solve JS challenges. You can enable these downloads with  --remote-components ejs:github  (recommended) or  --remote-components ejs:npm , respectively. For more information and alternatives, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+    yt-dlp: WARNING: [youtube] JTAZKhXEhPw: Signature solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+    yt-dlp: WARNING: [youtube] JTAZKhXEhPw: n challenge solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+    yt-dlp: ERROR: [youtube] JTAZKhXEhPw: Requested format is not available. Use --list-formats for a list of available formats
+    ffmpeg: [in#0 @ 000001c902ebad40] Error opening input: Invalid data found when processing input
+    ffmpeg: Error opening input file pipe:0.
+    ffmpeg: Error opening input files: Invalid data found when processing input
+

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS engine test</title>
+  <style>
+    h1            { color: cyan; }
+    h2            { color: gold; }
+    .hint         { color: gray; font-style: italic; }
+    .pass         { color: lime; }
+    .fail         { color: red; font-weight: bold; }
+    .hidden       { display: none; }
+    .on           { background: #2d4a2d; color: white; }
+    form          { width: 60; background: #1f2335; color: #c8d3f5; }
+    label         { width: 10; font-weight: bold; color: lightblue; }
+    input         { color: white; background: #3b4261; }
+    input[type="text"], input[type="email"] { width: 30; }
+    input:required { background: #4a2f3a; }
+    button        { color: black; background: lightgreen; font-weight: bold; }
+    #counter      { color: yellow; font-weight: bold; }
+  </style>
+</head>
+<body onload="markLoaded()">
+  <h1>JS engine test</h1>
+  <p class="hint">Each check below prints PASS or FAIL. Buttons use onclick; the form uses a submit handler.</p>
+
+  <h2>Results</h2>
+  <div id="results"></div>
+
+  <h2>Counter (onclick attributes)</h2>
+  <p>Count: <span id="counter">0</span></p>
+  <button type="button" id="inc" onclick="bump(1)">+1</button>
+  <button type="button" id="dec" onclick="bump(-1)">-1</button>
+  <button type="button" id="toggle" onclick="document.getElementById('note').classList.toggle('hidden')">Toggle note</button>
+  <p id="note" class="hint hidden">This paragraph is toggled by JavaScript (display: none).</p>
+
+  <h2>Form (submit event, validation, FormData)</h2>
+  <form id="signup">
+    <label for="name">Name *</label>
+    <input id="name" name="name" type="text" required minlength="3"><br>
+    <label for="mail">Email *</label>
+    <input id="mail" name="email" type="email" required><br>
+    <label>Plan</label>
+    <label class="plain"><input type="radio" name="plan" value="free" checked> Free</label>
+    <label class="plain"><input type="radio" name="plan" value="pro"> Pro</label><br>
+    <label class="plain"><input type="checkbox" name="news" id="news"> Newsletter</label><br>
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option value="bd">Bangladesh</option>
+      <option value="in" selected>India</option>
+      <option value="us">United States</option>
+    </select><br>
+    <button type="submit" name="action" value="signup">Sign up</button>
+    <button type="reset">Reset</button>
+  </form>
+  <p>Last submit: <span id="submitted" class="hint">(nothing yet)</span></p>
+
+  <h2>Dynamic list</h2>
+  <ul id="list"></ul>
+
+  <script>
+    // ---- tiny test harness: writes PASS/FAIL lines into #results -----------------------------
+    var passed = 0, failed = 0;
+    function check(name, ok, detail) {
+      var line = document.createElement("p");
+      line.className = ok ? "pass" : "fail";
+      line.textContent = (ok ? "PASS  " : "FAIL  ") + name + (ok || detail === undefined ? "" : "  (got " + detail + ")");
+      document.getElementById("results").appendChild(line);
+      if (ok) passed++; else failed++;
+    }
+
+    // ---- counter ---------------------------------------------------------------------------------
+    var count = 0;
+    function bump(n) {
+      count += n;
+      document.getElementById("counter").textContent = String(count);
+    }
+    function markLoaded() { check("<body onload> attribute ran", true); }
+
+    // ---- basics: DOM reads, selectors, classes, styles, dataset ----------------------------
+    check("document.title", document.title === "JS engine test", document.title);
+    check("getElementById", document.getElementById("counter").textContent === "0");
+    check("querySelectorAll", document.querySelectorAll("button").length === 5, document.querySelectorAll("button").length);
+    check("matches :required", document.getElementById("name").matches("input:required"));
+    check("closest", document.getElementById("name").closest("form").id === "signup");
+
+    var box = document.createElement("div");
+    box.id = "box";
+    box.className = "a b";
+    box.classList.add("c");
+    box.classList.remove("a");
+    box.dataset.fooBar = "7";
+    box.style.color = "red";
+    box.innerHTML = "<b>bold</b> text";
+    check("classList + dataset + style + innerHTML",
+          box.className === "b c" && box.getAttribute("data-foo-bar") === "7" &&
+          box.style.color === "red" && box.firstElementChild.tagName === "B");
+    check("hidden paragraph computed display", getComputedStyle(document.getElementById("note")).display === "none");
+
+    // ---- dynamic list ------------------------------------------------------------------------------
+    var list = document.getElementById("list");
+    ["alpha", "beta", "gamma"].forEach(function (word, i) {
+      var li = document.createElement("li");
+      li.textContent = (i + 1) + ". " + word;
+      list.appendChild(li);
+    });
+    list.insertAdjacentHTML("beforeend", "<li class='on'>4. inserted with insertAdjacentHTML</li>");
+    check("list built", list.children.length === 4, list.children.length);
+
+    // ---- form controls -------------------------------------------------------------------------------
+    var f = document.getElementById("signup");
+    check("select default from markup", f.country.value === "in" && f.country.selectedIndex === 1);
+    f.country.value = "us";
+    check("select.value setter", f.country.selectedIndex === 2);
+    check("form.plan is a control", f.plan.tagName === "INPUT" && f.plan.name === "plan");
+    check("checked radio", document.querySelector("input[name=plan]:checked").value === "free");
+    check("form invalid when empty", f.checkValidity() === false);
+    check("validationMessage", f.name.validationMessage === "this field is required", f.name.validationMessage);
+
+    var fd = new FormData(f);
+    check("FormData", fd.get("plan") === "free" && fd.get("country") === "us" && !fd.has("news"));
+
+    // submit handler: runs only when validation passes; preventDefault keeps the page as is
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = Object.fromEntries(new FormData(f));
+      document.getElementById("submitted").textContent =
+        JSON.stringify(data) + " via " + (e.submitter ? e.submitter.name : "?");
+    });
+    f.addEventListener("reset", function () {
+      document.getElementById("submitted").textContent = "(reset)";
+    });
+
+    // ---- events ------------------------------------------------------------------------------------------------
+    var order = [];
+    document.addEventListener("ping", function () { order.push("doc-capture"); }, true);
+    document.addEventListener("ping", function () { order.push("doc-bubble"); });
+    box.addEventListener("ping", function () { order.push("target"); });
+    box.addEventListener("ping", function () { order.push("once"); }, { once: true });
+    document.body.appendChild(box);
+    box.dispatchEvent(new CustomEvent("ping", { bubbles: true, detail: { n: 1 } }));
+    box.dispatchEvent(new CustomEvent("ping", { bubbles: true }));
+    check("capture, target, bubble, once",
+          order.join() === "doc-capture,target,once,doc-bubble,doc-capture,target,doc-bubble", order.join());
+
+    var stopped = false;
+    box.onclick = function (e) { e.stopPropagation(); stopped = true; };
+    document.addEventListener("click", function () { stopped = "leaked"; });
+    box.click();
+    check("el.onclick + stopPropagation", stopped === true, stopped);
+
+    var cancelled = box.dispatchEvent(new Event("x", { cancelable: true, bubbles: true }));
+    check("dispatchEvent returns true when not cancelled", cancelled === true);
+
+    // ---- storage, location, errors ----------------------------------------------------------------------------
+    localStorage.setItem("visits", String(Number(localStorage.getItem("visits") || 0) + 1));
+    check("localStorage (visits = " + localStorage.getItem("visits") + ")", localStorage.length >= 1);
+    check("location", typeof location.href === "string" && location.hash === "");
+    try { null.boom; } catch (e) { check("TypeError is catchable", e instanceof TypeError); }
+    try { document.querySelector(""); } catch (e) { check("DOMException name", e.name === "SyntaxError", e.name); }
+
+    // ---- async: promises, timers, async/await -------------------------------------------------------------------
+    Promise.resolve(1).then(function (v) { check("promise microtask", v === 1); });
+    setTimeout(function () { check("setTimeout", true); }, 5);
+    var ticks = 0;
+    var iv = setInterval(function () {
+      if (++ticks === 3) { clearInterval(iv); check("setInterval x3 + clearInterval", true); }
+    }, 5);
+    (async function () {
+      await new Promise(function (r) { setTimeout(r, 40); });
+      check("async/await", true);
+      document.getElementById("results").appendChild(document.createElement("hr"));
+      var summary = document.createElement("p");
+      summary.id = "summary";
+      summary.textContent = "Summary: " + passed + " passed, " + failed + " failed";
+      document.getElementById("results").appendChild(summary);
+    })();
+
+    document.addEventListener("DOMContentLoaded", function () { check("DOMContentLoaded", document.readyState === "interactive"); });
+    window.addEventListener("load", function () { check("window load", document.readyState === "complete"); });
+  </script>
+</body>
+</html>

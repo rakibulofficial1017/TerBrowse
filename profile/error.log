@@ -1,0 +1,374 @@
+2026-12-04 18:15:50 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 693, in go
+    self.open_resource(res, frag, push, scroll, method, body, ctype)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 714, in open_resource
+    page = Page(self, res)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 178, in __init__
+    self.dom.start()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 13595, in start
+    self.run_scripts()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 13587, in run_scripts
+    self.run_module_script(el)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 13569, in run_module_script
+    ok = self.engine.import_module(str(src), self.base or self.url) is not None
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 10493, in import_module
+    return self._module_run(mod, raise_errors)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 10483, in _module_run
+    _LOOP.run_microtasks()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7028, in run_microtasks
+    fn()
+    ~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7123, in <lambda>
+    _LOOP.enqueue(lambda r=r: r(state, value))
+                              ~^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7217, in reaction
+    (on_ok if state == "fulfilled" else on_err)(value)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7243, in <lambda>
+    js_then_native(pr, lambda x: step("next", x), lambda r: step("throw", r))
+                                 ~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7228, in step
+    kind, v = coro.resume(mode, value)
+              ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2485, in resume
+    raise out[1]
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2494, in _run
+    self.out = ("return", self.body())
+                          ~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3152, in <lambda>
+    return js_async_start(lambda: self.run_body(node, scope))
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3185, in run_body
+    self.exec(st, scope)
+    ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3100, in exec
+    return self.S[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3296, in ex_If
+    self.exec(node.cons, scope)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3100, in exec
+    return self.S[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3282, in ex_Block
+    S[st.type](st, scope)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3458, in ex_Try
+    self.ex_Block(node.block, scope)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3282, in ex_Block
+    S[st.type](st, scope)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3231, in ex_ExprStmt
+    self.last = self.E[node.expr.type](node.expr, scope)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3949, in ev_Assign
+    value = self.ev(node.value, scope)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3902, in ev_Await
+    return js_await(self.ev(node.arg, scope))
+                    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3805, in ev_Chain
+    return self.ev(node.expr, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3847, in ev_Call
+    return fn.call(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 1883, in call
+    return self.fn(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 5146, in _
+    return js_call(this, _arg(args, 0), lst)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2288, in js_call
+    return fn.call(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2928, in call
+    return _EV.call_function(self, this, args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3152, in call_function
+    return js_async_start(lambda: self.run_body(node, scope))
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7244, in js_async_start
+    step("next", UNDEF)
+    ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7228, in step
+    kind, v = coro.resume(mode, value)
+              ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2485, in resume
+    raise out[1]
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2494, in _run
+    self.out = ("return", self.body())
+                          ~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3152, in <lambda>
+    return js_async_start(lambda: self.run_body(node, scope))
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3185, in run_body
+    self.exec(st, scope)
+    ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3100, in exec
+    return self.S[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3253, in ex_VarDecl
+    value = self.E[init.type](init, scope)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3847, in ev_Call
+    return fn.call(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2928, in call
+    return _EV.call_function(self, this, args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3163, in call_function
+    return self.run_body(node, scope)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3182, in run_body
+    return self.ev(node.body, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3675, in ev_Cond
+    return self.ev(node.alt, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3674, in ev_Cond
+    return self.ev(node.cons, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3871, in ev_New
+    return callee.construct(args, callee)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 1888, in construct
+    return self.ctor(args, self if new_target is None else new_target)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 8498, in construct
+    return cls(target, handler)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 8397, in __init__
+    super().__init__(target.proto, "Object")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: JSFunctionBase.__init__() takes from 1 to 2 positional arguments but 3 were given
+
+2026-12-04 18:16:30 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 1084, in step_player
+    frame = p.render(self.cols, self.rows)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\video.py", line 844, in render
+    raise RuntimeError(src.error)
+RuntimeError: could not open the stream: Error opening input files: Invalid data found when processing input; ERROR: [youtube] QKsyifdQm1g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extr
+
+2026-12-04 18:16:45 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 1084, in step_player
+    frame = p.render(self.cols, self.rows)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\video.py", line 844, in render
+    raise RuntimeError(src.error)
+RuntimeError: could not open the stream: Error opening input files: Invalid data found when processing input; ERROR: [youtube] QKsyifdQm1g: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+2026-12-04 18:17:15 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 693, in go
+    self.open_resource(res, frag, push, scroll, method, body, ctype)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 714, in open_resource
+    page = Page(self, res)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 178, in __init__
+    self.dom.start()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 13595, in start
+    self.run_scripts()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 13587, in run_scripts
+    self.run_module_script(el)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 13569, in run_module_script
+    ok = self.engine.import_module(str(src), self.base or self.url) is not None
+         ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 10493, in import_module
+    return self._module_run(mod, raise_errors)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 10483, in _module_run
+    _LOOP.run_microtasks()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7028, in run_microtasks
+    fn()
+    ~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7123, in <lambda>
+    _LOOP.enqueue(lambda r=r: r(state, value))
+                              ~^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7217, in reaction
+    (on_ok if state == "fulfilled" else on_err)(value)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7243, in <lambda>
+    js_then_native(pr, lambda x: step("next", x), lambda r: step("throw", r))
+                                 ~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7228, in step
+    kind, v = coro.resume(mode, value)
+              ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2485, in resume
+    raise out[1]
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2494, in _run
+    self.out = ("return", self.body())
+                          ~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3152, in <lambda>
+    return js_async_start(lambda: self.run_body(node, scope))
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3185, in run_body
+    self.exec(st, scope)
+    ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3100, in exec
+    return self.S[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3296, in ex_If
+    self.exec(node.cons, scope)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3100, in exec
+    return self.S[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3282, in ex_Block
+    S[st.type](st, scope)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3458, in ex_Try
+    self.ex_Block(node.block, scope)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3282, in ex_Block
+    S[st.type](st, scope)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3231, in ex_ExprStmt
+    self.last = self.E[node.expr.type](node.expr, scope)
+                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3949, in ev_Assign
+    value = self.ev(node.value, scope)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3902, in ev_Await
+    return js_await(self.ev(node.arg, scope))
+                    ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3805, in ev_Chain
+    return self.ev(node.expr, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3847, in ev_Call
+    return fn.call(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 1883, in call
+    return self.fn(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 5146, in _
+    return js_call(this, _arg(args, 0), lst)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2288, in js_call
+    return fn.call(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2928, in call
+    return _EV.call_function(self, this, args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3152, in call_function
+    return js_async_start(lambda: self.run_body(node, scope))
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7244, in js_async_start
+    step("next", UNDEF)
+    ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 7228, in step
+    kind, v = coro.resume(mode, value)
+              ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2485, in resume
+    raise out[1]
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2494, in _run
+    self.out = ("return", self.body())
+                          ~~~~~~~~~^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3152, in <lambda>
+    return js_async_start(lambda: self.run_body(node, scope))
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3185, in run_body
+    self.exec(st, scope)
+    ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3100, in exec
+    return self.S[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3253, in ex_VarDecl
+    value = self.E[init.type](init, scope)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3847, in ev_Call
+    return fn.call(this, args)
+           ~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 2928, in call
+    return _EV.call_function(self, this, args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3163, in call_function
+    return self.run_body(node, scope)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3182, in run_body
+    return self.ev(node.body, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3675, in ev_Cond
+    return self.ev(node.alt, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3674, in ev_Cond
+    return self.ev(node.cons, scope)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3093, in ev
+    return self.E[node.type](node, scope)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 3871, in ev_New
+    return callee.construct(args, callee)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 1888, in construct
+    return self.ctor(args, self if new_target is None else new_target)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 8498, in construct
+    return cls(target, handler)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\jsengine.py", line 8397, in __init__
+    super().__init__(target.proto, "Object")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: JSFunctionBase.__init__() takes from 1 to 2 positional arguments but 3 were given
+
+2026-12-04 18:24:15 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 1088, in step_player
+    frame = p.render(self.cols, self.rows)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\video.py", line 925, in render
+    raise RuntimeError(src.error)
+RuntimeError: could not open the stream - yt-dlp pipe: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] QKsyifdQm1g: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies. Give yt-dlp your browser's login: TUIBROWSER_YT_COOKIES_FROM=firefox (or chrome, edge, brave) (details: C:\Users\User\Desktop\Projects\TUI\Full TUI\profile\live-debug.log)
+
+2026-12-04 18:26:20 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 1088, in step_player
+    frame = p.render(self.cols, self.rows)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\video.py", line 925, in render
+    raise RuntimeError(src.error)
+RuntimeError: could not open the stream - yt-dlp pipe: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] QKsyifdQm1g: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out (details: C:\Users\User\Desktop\Projects\TUI\Full TUI\profile\live-debug.log)
+
+2026-12-05 08:26:23 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 1088, in step_player
+    frame = p.render(self.cols, self.rows)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\video.py", line 925, in render
+    raise RuntimeError(src.error)
+RuntimeError: could not open the stream - yt-dlp pipe: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: ERROR: [youtube] OvBnlw7Q27o: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out (details: C:\Users\User\Desktop\Projects\TUI\Full TUI\profile\live-debug.log)
+
+2026-12-05 08:43:46 Traceback (most recent call last):
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\browser.py", line 1088, in step_player
+    frame = p.render(self.cols, self.rows)
+  File "C:\Users\User\Desktop\Projects\TUI\Full TUI\video.py", line 926, in render
+    raise RuntimeError(src.error)
+RuntimeError: could not open the stream - yt-dlp pipe: Requested format is not available. Use --list-formats for a list of available formats; yt-dlp: [youtube] JTAZKhXEhPw: Requested format is not available. Use --list-formats for a list of available formats. YouTube is changing faster than this yt-dlp: update it: pip install -U "yt-dlp[default]", then restart the browser (details: C:\Users\User\Desktop\Projects\TUI\Full TUI\profile\live-debug.log)
+

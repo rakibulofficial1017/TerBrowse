@@ -1,0 +1,17 @@
+<html><head><style>
+html { background: linear-gradient(to bottom right, #1a2a6c, #b21f1f, #fdbb2d); color: white; }
+.a { width: 40; background: linear-gradient(90deg, red, yellow, lime, cyan, blue, magenta); color: black; font-weight: bold; }
+.b { width: 40; background: radial-gradient(circle at center, #fff, #000); color: gray; }
+.c { width: 40; background: conic-gradient(from 0deg at 50% 50%, red, yellow, lime, cyan, blue, red); }
+.d { width: 40; background: repeating-linear-gradient(45deg, #222 0%, #222 10%, #444 10%, #444 20%); color: white; }
+.e { width: 40; background: linear-gradient(to right, rgba(255,0,0,0.0), light-dark(#fff, #0af)); color: black; }
+input { width: 20; background: #3b4261; color: white; }
+</style></head><body>
+<h1>Gradients</h1>
+<div class="a">linear 90deg, six stops<br>second line<br>third line</div>
+<div class="b">radial circle<br>line two<br>line three<br>line four<br>line five</div>
+<div class="c">conic<br><br><br><br><br><br></div>
+<div class="d">repeating 45deg<br><br><br><br></div>
+<div class="e">to right with a transparent stop and light-dark<br>x</div>
+<div class="a" style="background: linear-gradient(#000, #fff)">a field inside a gradient: <input value="own bg stays"></div>
+</body></html>

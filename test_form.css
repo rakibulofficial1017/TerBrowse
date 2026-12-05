@@ -1,0 +1,16 @@
+/* Loaded by <link rel="stylesheet" href="test_form.css"> in test_form.html.
+   @import and @media work in linked files; @font-face and @keyframes are skipped. */
+
+/* ---- buttons ---- */
+button, input[type="submit"] { color: black; background: lightgreen; font-weight: bold; }
+button[type="reset"]         { background: salmon; width: 14; }
+button[type="button"]        { background: khaki; }
+
+/* ---- images: shown as a button; press Enter / Space / click to open, any key to return ---- */
+img             { color: black; background: khaki; font-weight: bold; }
+img.broken      { background: salmon; }
+
+/* ---- display ---- */
+.hidden         { display: none; }
+
+@media print { form { background: white; color: black; } }          /* ignored: a terminal isn't print */

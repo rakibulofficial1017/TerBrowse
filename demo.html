@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive demo</title>
+  <style>
+    h1 { color: cyan; }
+    h2 { color: gold; }
+    .hint { color: gray; font-style: italic; }
+    form, .box { width: 64; background: #1f2335; color: #c8d3f5; }
+    input, textarea, select { color: white; background: #3b4261; }
+    input[type="text"] { width: 36; }
+    input[type="checkbox"] { color: lime; background: transparent; }
+    textarea { width: 56; height: 4; color: #c3e88d; }
+    button { color: black; background: lightgreen; font-weight: bold; }
+    button.del { background: salmon; }
+    button.warn { background: khaki; }
+    .done { color: gray; text-decoration: line-through; }
+    #swatch { font-weight: bold; }
+    .ok { color: lime; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Interactive demo</h1>
+  <p class="hint">Click with the mouse, or use Tab / Enter. Your list, notes and visit count are kept in localStorage,
+  so they survive reloads and restarting the browser. (See them at about:storage.)</p>
+
+  <h2>Todo list: <span id="listname">My list</span></h2>
+  <form id="add">
+    <input id="text" type="text" placeholder="what needs doing?" required>
+    <button type="submit">Add</button>
+  </form>
+  <ul id="list"></ul>
+  <p>
+    <button id="clear" type="button" class="warn">Clear done</button>
+    <button id="rename" type="button">Rename list</button>
+    <span id="count" class="hint"></span>
+  </p>
+
+  <h2>Controls</h2>
+  <p>
+    <label for="colour">Colour</label>
+    <select id="colour">
+      <option value="red">Red</option>
+      <option value="gold" selected>Gold</option>
+      <option value="lime">Lime</option>
+      <option value="cyan">Cyan</option>
+      <option value="magenta">Magenta</option>
+    </select>
+    <span id="swatch">#### sample ####</span>
+  </p>
+  <p><label><input type="checkbox" id="shout"> SHOUT the title</label></p>
+  <p>
+    <label for="notes">Notes (saved as you type)</label><br>
+    <textarea id="notes" placeholder="write something..."></textarea>
+  </p>
+
+  <h2>Visits</h2>
+  <p>You have opened this page <span id="visits" class="ok">0</span> time(s).
+    <button id="reset" type="button" class="del">Reset</button></p>
+
+  <p class="hint">More pages: <a href="index.html">JS engine test</a> | <a href="test_form.html">CSS form test</a> |
+  <a href="gradient_test.html">gradients</a> | <a href="about:home">home</a></p>
+
+  <script>
+    var KEY = "demo.todos";
+    function el(id) { return document.getElementById(id); }
+    function read(key, fallback) {
+      try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+      catch (e) { return fallback; }
+    }
+    var todos = read(KEY, []);
+    var listName = read("demo.name", "My list");
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(todos)); }
+
+    function render() {
+      var ul = el("list");
+      ul.innerHTML = "";
+      todos.forEach(function (t, i) {
+        var li = document.createElement("li");
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = t.done;
+        cb.addEventListener("change", function () { t.done = cb.checked; save(); render(); });
+        var label = document.createElement("span");
+        label.textContent = " " + t.text + " ";
+        if (t.done) label.className = "done";
+        var del = document.createElement("button");
+        del.className = "del";
+        del.type = "button";
+        del.textContent = "x";
+        del.onclick = function () { todos.splice(i, 1); save(); render(); };
+        li.appendChild(cb); li.appendChild(label); li.appendChild(del);
+        ul.appendChild(li);
+      });
+      var left = todos.filter(function (t) { return !t.done; }).length;
+      el("count").textContent = todos.length ? left + " of " + todos.length + " left" : "nothing yet - add something above";
+      el("listname").textContent = listName;
+    }
+
+    el("add").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var box = el("text");
+      todos.push({ text: box.value.trim(), done: false });
+      box.value = "";
+      save(); render();
+    });
+    el("clear").onclick = function () {
+      var n = todos.filter(function (t) { return t.done; }).length;
+      if (n === 0) { alert("Nothing is ticked off yet."); return; }
+      if (confirm("Remove " + n + " finished item(s)?")) {
+        todos = todos.filter(function (t) { return !t.done; });
+        save(); render();
+      }
+    };
+    el("rename").onclick = function () {
+      var name = prompt("Name for this list:", listName);
+      if (name) { listName = name; localStorage.setItem("demo.name", JSON.stringify(name)); render(); }
+    };
+
+    el("colour").addEventListener("change", function () {
+      el("swatch").style.color = this.value;
+      localStorage.setItem("demo.colour", this.value);
+    });
+    var shout = el("shout");
+    function title() { el("title").textContent = shout.checked ? "INTERACTIVE DEMO!!!" : "Interactive demo"; }
+    shout.addEventListener("change", title);
+
+    var notes = el("notes");
+    notes.value = localStorage.getItem("demo.notes") || "";
+    notes.addEventListener("input", function () { localStorage.setItem("demo.notes", notes.value); });
+
+    var colour = localStorage.getItem("demo.colour");
+    if (colour) { el("colour").value = colour; }
+    el("swatch").style.color = el("colour").value;
+
+    var visits = Number(localStorage.getItem("demo.visits") || 0) + 1;
+    localStorage.setItem("demo.visits", String(visits));
+    el("visits").textContent = visits;
+    el("reset").onclick = function () {
+      if (confirm("Forget everything this page saved?")) {
+        ["demo.todos", "demo.name", "demo.notes", "demo.colour", "demo.visits"].forEach(function (k) { localStorage.removeItem(k); });
+        todos = []; listName = "My list"; notes.value = ""; el("visits").textContent = "0"; render();
+      }
+    };
+    render();
+  </script>
+</body>
+</html>
