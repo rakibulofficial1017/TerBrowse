@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form CSS test</title>
+  <link rel="stylesheet" href="test_form.css">      <!-- buttons, images and .hidden live in this file -->
+  <style>
+    /* ---- page ---- */
+    body            { color: white; }
+    h1              { color: cyan; }
+    .hint           { color: gray; font-style: italic; }
+    p.note          { color: khaki; }
+
+    /* ---- form box: width, background and inherited text colour ---- */
+    form            { width: 72; background: #1f2335; color: #c8d3f5; }
+    fieldset        { width: 68; background: #24283b; }
+    legend          { color: gold; font-weight: bold; }
+
+    /* ---- labels: width lines the columns up, colour/weight/decoration ---- */
+    label           { width: 12; font-weight: bold; color: lightblue; }
+    label[for="email"]          { color: orange; }          /* attribute selector */
+    label.plain     { width: 0; font-weight: normal; color: white; }
+    label.block     { display: block; width: auto; }        /* display: block */
+    form > label.right { width: 72; text-align: right; color: plum; }  /* child combinator */
+
+    /* ---- inputs: colour, background, width in cells / px / % ---- */
+    input, textarea, select { color: white; background: #3b4261; }
+    input[type="text"], input[type="email"] { width: 32; }
+    input[type="password"] { width: 20; }
+    input[type="number"]   { width: 96px; }                 /* 96px = 6 cells */
+    input:required         { background: #4a2f3a; }         /* :required pseudo-class */
+    input:disabled         { color: gray; }
+    input[type="checkbox"], input[type="radio"] { color: lime; background: transparent; }
+    fieldset input:not([type="radio"]):not([type="checkbox"]) { font-style: italic; }
+    #user                  { color: yellow; }               /* id beats the rules above */
+
+    textarea        { width: 44; height: 4; color: #c3e88d; }
+    select          { width: 24; color: yellow; }
+
+  </style>
+</head>
+<body>
+  <h1>Form CSS test</h1>
+  <p class="hint">Tab / Shift+Tab or Enter move between fields. Fields marked * are required. Ctrl+C cancels.</p>
+
+  <form>
+    <fieldset>
+      <legend>Account</legend>
+      <label for="user">Username *</label>
+      <input id="user" name="username" type="text" placeholder="at least 3 characters" required minlength="3"><br>
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required><br>
+      <label for="pw">Password *</label>
+      <input id="pw" name="password" type="password" required minlength="6"><br>
+      <label for="age">Age</label>
+      <input id="age" name="age" type="number" min="13" max="120" value="18"> <span class="hint">13 - 120</span>
+    </fieldset>
+
+    <fieldset>
+      <legend>Profile</legend>
+      <label class="block" for="bio">Bio (a label with display: block)</label>
+      <textarea id="bio" name="bio" placeholder="Tell us about yourself">Hello there!</textarea>
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="bd" selected>Bangladesh</option>
+        <option value="in">India</option>
+        <option value="us">United States</option>
+        <option value="gb">United Kingdom</option>
+      </select><br>
+      <label>Plan</label>
+      <label class="plain"><input type="radio" name="plan" value="free" checked> Free</label>
+      <label class="plain"><input type="radio" name="plan" value="pro"> Pro</label>
+      <label class="plain"><input type="radio" name="plan" value="team"> Team</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferences</legend>
+      <label class="plain"><input type="checkbox" name="news" checked> Send me the newsletter</label><br>
+      <label class="plain"><input type="checkbox" name="terms" required> I accept the terms *</label>
+      <input class="hidden" name="secret" value="display:none inputs are skipped but still submitted">
+      <p class="hint hidden">This paragraph has display: none, so you should never see it.</p>
+    </fieldset>
+
+    <fieldset disabled>
+      <legend>Disabled group</legend>
+      <label>Locked</label>
+      <input name="locked" value="you can't edit this">
+    </fieldset>
+
+    <fieldset>
+      <legend>Images: Enter / Space / click opens, any key returns</legend>
+      <img src="test_image.png" alt="Test image">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAL0lEQVR4nGP8z8AgKsjwWpBYkkWUQfA1A4MoAwORJMtrBkHiVYsyjNowasPA2QAAoXiCUFIzpYYAAAAASUVORK5CYII=" alt="Tiny (data: URI)">
+      <img class="broken" src="missing.png" alt="Missing file">
+    </fieldset>
+
+    <label class="right">Right-aligned label (form &gt; label)</label>
+    <br>
+    <button type="submit" name="action" value="signup">Sign up</button>
+    <button type="reset">Reset</button>
+  </form>
+
+  <p class="note">Everything below the form is here to make the page taller than a small terminal,
+  so you can try scrolling with the mouse wheel, PageUp and PageDown.</p>
+  <ul class="hint">
+    <li>Line 1 of the scroll test</li>
+    <li>Line 2 of the scroll test</li>
+    <li>Line 3 of the scroll test</li>
+    <li>Line 4 of the scroll test</li>
+    <li>Line 5 of the scroll test</li>
+    <li>Line 6 of the scroll test</li>
+    <li>Line 7 of the scroll test</li>
+    <li>Line 8 of the scroll test</li>
+  </ul>
+</body>
+</html>

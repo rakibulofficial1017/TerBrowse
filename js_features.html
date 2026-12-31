@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS features</title>
+  <style>
+    h1 { color: cyan; } h2 { color: gold; }
+    .hint { color: gray; font-style: italic; }
+    .pass { color: lime; } .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>More JavaScript features</h1>
+  <p class="hint">Each line is a check that ran in the page's own engine. Modules load from pages/modules/.</p>
+  <div id="results"></div>
+
+  <script>
+    // ---- a classic script: BigInt, typed arrays, with, \p{...}, arguments.callee ------------------------------------
+    var passed = 0, failed = 0, box = document.getElementById("results");
+    function check(name, ok, detail) {
+      var p = document.createElement("p");
+      p.className = ok ? "pass" : "fail";
+      p.textContent = (ok ? "PASS  " : "FAIL  ") + name + (ok || detail === undefined ? "" : "  (got " + detail + ")");
+      box.appendChild(p);
+      if (ok) passed++; else failed++;
+    }
+    window.check = check;
+
+    check("BigInt", 2n ** 100n === 1267650600228229401496703205376n && typeof 1n === "bigint" && -7n / 2n === -3n);
+    check("typed arrays + ArrayBuffer", (function () {
+      var buf = new ArrayBuffer(8), bytes = new Uint8Array(buf), words = new Uint32Array(buf);
+      words[0] = 0x01020304; bytes[7] = 300;
+      return bytes[0] === 4 && bytes[7] === 44 && buf.byteLength === 8;
+    })());
+    check("DataView", (function () {
+      var d = new DataView(new ArrayBuffer(8)); d.setFloat32(0, 1.5); d.setInt16(4, -2, true);
+      return d.getFloat32(0) === 1.5 && d.getInt16(4, true) === -2;
+    })());
+    check("Unicode property escapes", /^\p{L}+$/u.test("héllo") && "日本語abc".match(/\p{Script=Han}+/u)[0] === "日本語");
+    check("with statement", (function () { var o = { a: 1, b: 2 }; with (o) { a = a + b; } return o.a === 3; })());
+    check("arguments.callee", (function f() { return arguments.callee === f; })());
+    check("class static blocks + private methods", (function () {
+      class C { static #n = 0; static { C.ready = true; } #m() { return 7; } get v() { return this.#m(); } static has(o) { return #m in o; } }
+      return C.ready && new C().v === 7 && C.has(new C());
+    })());
+    check("Intl / toLocaleString", new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(1234.5) === "$1,234.50");
+    check("URL / URLSearchParams", new URL("../x?y=1", "https://a.com/p/q/r").href === "https://a.com/p/x?y=1");
+    check("Blob + FileReader", typeof Blob === "function" && new Blob(["abc"]).size === 3);
+    check("crypto.randomUUID", /^[0-9a-f-]{36}$/.test(crypto.randomUUID()));
+    check("AbortController", (function () { var c = new AbortController(); c.abort(); return c.signal.aborted; })());
+    check("DOMParser", new DOMParser().parseFromString("<p id=z>hi</p>", "text/html").getElementById("z").textContent === "hi");
+    check("structuredClone", structuredClone({ a: [1, { b: 2 }] }).a[1].b === 2);
+    check("EventTarget", (function () { var t = new EventTarget(), n = 0; t.addEventListener("x", function () { n++; }); t.dispatchEvent(new Event("x")); return n === 1; })());
+
+    // async checks (promises)
+    Promise.all([
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode("abc")).then(function (d) {
+        return new Uint8Array(d)[0] === 0xba;
+      }),
+      new Promise(function (r) { var f = new FileReader(); f.onload = function () { r(f.result === "hi"); }; f.readAsText(new Blob(["hi"])); }),
+      fetch("modules/data.json").then(function (r) { return r.json(); }).then(function (j) { return j.items.length === 3; }),
+    ]).then(function (r) {
+      check("crypto.subtle.digest (SHA-256)", r[0]);
+      check("FileReader.readAsText", r[1]);
+      check("fetch() of a relative file", r[2]);
+    });
+  </script>
+
+  <!-- ---- modules: run after the classic scripts above ------------------------------------------------------------ -->
+  <script type="module">
+    import add, { PI2, counter, inc } from "./modules/math.js";
+    import { plus, meta } from "./modules/reexport.js";
+    import data from "./modules/data.json";
+    import * as ns from "./modules/math.js";
+
+    check("module: default + named imports", add(2, 3) === 5 && PI2 > 6);
+    check("module: live bindings", (function () { var before = counter; inc(); inc(); return counter === before + 2 && ns.counter === counter; })());
+    check("module: export * / export { default as }", plus(4, 4) === 8 && meta === "reexport.js");
+    check("module: namespace object is read-only", (function () { try { ns.counter = 1; } catch (e) { return e instanceof TypeError; } })());
+    check("module: JSON import", data.name === "json module" && data.items.length === 3);
+    check("module: import.meta.url", import.meta.url.endsWith("js_features.html") || import.meta.url.indexOf("#inline-module") > 0);
+
+    const late = await import("./modules/late.js");                 // dynamic import + top-level await in the target
+    check("module: dynamic import() and top-level await", late.answer === 42);
+
+    await new Promise(function (r) { setTimeout(r, 80); });         // let the async checks above finish first
+    var summary = document.createElement("p");
+    summary.id = "summary";
+    summary.textContent = "Summary: " + document.querySelectorAll(".pass").length + " passed, " + document.querySelectorAll(".fail").length + " failed";
+    document.getElementById("results").appendChild(summary);
+  </script>
+</body>
+</html>
