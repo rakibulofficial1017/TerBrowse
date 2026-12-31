@@ -40,6 +40,19 @@ The one-file executable is created at `dist\tuibrowser.exe`. Run it from a termi
 
 Build on Windows to produce a Windows executable. The build directory and executable output are generated locally.
 
+## Build a Linux executable
+
+Install the build dependencies and run the build script on Linux (or in WSL):
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-build.txt
+bash build.sh
+```
+
+The one-file executable is created at `dist/tuibrowser`. Build on Linux to produce a Linux executable. Both build scripts avoid collecting unused Pillow plugins and optional media packages (OpenCV, NumPy, pygame, and imageio-ffmpeg); provide `ffmpeg` separately on `PATH` if needed. The Linux build also strips debug symbols. If UPX is installed and available on `PATH`, PyInstaller uses it to further compress bundled binaries.
+
 ## Keyboard shortcuts
 
 - `Ctrl+L` or `F6`: focus the address bar
@@ -55,4 +68,4 @@ Open `about:help` in the browser for the full keyboard and mouse reference.
 
 ## Optional media support
 
-Video downloads and many streaming sites need `yt-dlp`. Live playback and audio decoding need `ffmpeg`; see `python main.py --doctor` for a diagnostic report and setup hints. Install `yt-dlp` separately. `ffmpeg` can be installed on `PATH` or supplied by the optional `imageio-ffmpeg` package when building.
+Video downloads and many streaming sites need `yt-dlp`. Live playback and audio decoding need `ffmpeg`; see `python main.py --doctor` for a diagnostic report and setup hints. Install `yt-dlp` separately. For source runs, `ffmpeg` can be installed on `PATH` or supplied by the optional `imageio-ffmpeg` package. Compact executables exclude `imageio-ffmpeg`; install `ffmpeg` separately and put it on `PATH`.
