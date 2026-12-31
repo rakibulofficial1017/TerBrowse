@@ -324,13 +324,6 @@ class Page:
             return 8, 1
 
 
-def _tab_index(el):
-    value = str(getattr(el, "attributes", {}).get("tabindex", "")).strip()
-    try:
-        return int(value)
-    except ValueError:
-        return None
-
     def region_of(self, el):
         return self.by_id_regions.get(id(el))
 
@@ -381,6 +374,14 @@ def _tab_index(el):
                     el = e
                     break
         return self.find_text_row(el) if el is not None else None
+
+
+def _tab_index(el):
+    value = str(getattr(el, "attributes", {}).get("tabindex", "")).strip()
+    try:
+        return int(value)
+    except ValueError:
+        return None
 
 
 # ------------------------------------------------------------------------------------------------ small widgets

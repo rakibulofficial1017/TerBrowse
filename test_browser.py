@@ -27,6 +27,12 @@ def make_page(markup):
 
 
 class BrowserFeatureTests(unittest.TestCase):
+    def test_page_max_scroll_is_available(self):
+        page = browser.Page.__new__(browser.Page)
+        page.lines = ["one", "two", "three"]
+
+        self.assertEqual(page.max_scroll(2), 1)
+
     def test_tabindex_controls_focus_and_sets_tab_order(self):
         page = make_page(
             '<div tabindex="2">Two</div><div tabindex="0">Zero</div>'
